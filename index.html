@@ -69,32 +69,20 @@
   h2 { font-size: clamp(27px, 4.4vw, 36px); line-height: 1.2; margin: 0 0 18px; }
   section p { margin: 0 0 16px; text-wrap: pretty; }
   section .box { margin-top: 26px; }
-  ul.plain { list-style: none; margin: 0; padding: 14px 20px; font-size: 16px; line-height: 1.55; color: var(--fg); }
-  ul.plain li { position: relative; padding: 7px 0 7px 30px; }
-  ul.plain li + li { border-top: 1px solid #1c1c1c; }
-  ul.plain li::before { content: "\2014"; position: absolute; left: 0; color: var(--dim); }
+  dl.rows { display: grid; grid-template-columns: 148px 1fr; margin: 28px 0 0; border-top: 1px solid var(--line); }
+  dl.rows dt, dl.rows dd { margin: 0; padding: 18px 0; border-bottom: 1px solid var(--line); }
+  dl.rows dt { color: var(--fg); font-weight: 600; }
+  dl.rows dd { text-wrap: pretty; }
 
-  .card { padding: 18px; }
-  .ask { border: 1px solid #2e2e2e; border-radius: 12px; background: #1a1a1a; font-family: var(--sans); }
-  .ask .head { display: flex; align-items: center; gap: 12px; padding: 14px 14px 14px 18px; flex-wrap: wrap; }
-  .ask .what { color: var(--fg); font-size: 15.5px; margin-right: auto; display: flex; align-items: center; gap: 12px; }
-  .ask .what svg { flex: none; }
-  .ask .choice { font-size: 13.5px; font-weight: 500; padding: 8px 14px; border: 1px solid #2e2e2e; border-radius: 7px; color: var(--fg); white-space: nowrap; }
-  .ask .choice.go { background: #e6e6e6; color: #141414; border-color: #e6e6e6; }
-  .ask .cmd { border-top: 1px solid #242424; margin: 0 14px; padding: 13px 4px; font: 13.5px var(--mono); color: var(--mute); }
 
-  .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-top: 26px; }
-  .grid a { display: block; padding: 18px; border: 1px solid var(--line); border-radius: 8px; background: var(--panel); text-decoration: none; }
-  .grid a:hover { border-color: var(--mute); }
-  .grid strong { display: block; color: var(--fg); font-weight: 600; margin-bottom: 4px; }
-  .grid span { font-size: 15px; color: var(--mute); }
 
   footer { margin-top: 96px; padding: 28px 0 48px; border-top: 1px solid var(--line); font-size: 14.5px; color: var(--mute); display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
   footer a { color: var(--mute); }
 
   @media (max-width: 640px) {
     body { font-size: 16px; } nav { gap: 16px; } nav a.wide { display: none; }
-    .hero { padding-top: 56px; } h1 br { display: none; } .grid { grid-template-columns: 1fr; } section { padding-top: 72px; }
+    .hero { padding-top: 56px; } h1 br { display: none; } section { padding-top: 72px; }
+    dl.rows { grid-template-columns: 1fr; } dl.rows dt { border-bottom: 0; padding-bottom: 0; } dl.rows dd { padding-top: 6px; }
   }
 </style>
 </head>
@@ -152,103 +140,28 @@
 
 <section>
   <h2>How it works</h2>
-  <p>A coding agent runs commands on your PC because a language model asked it to. In AG1 Sharp the model can only ask. A separate process decides, records the decision, and carries it out inside a sandbox.</p>
-  <p>Because everything is recorded and contained, it can be left to work on a goal for hours. The journal shows afterwards what it did.</p>
+  <p>The model can only ask. A separate process decides, records the decision, and carries it out in a sandbox.</p>
+  <dl class="rows">
+    <dt>Journal</dt><dd>Every request, approval and result is written down before anything runs. Entries are chained by hash, and after a crash nothing is replayed.</dd>
+    <dt>Sandbox</dt><dd>Commands run in a Windows AppContainer: the folder you granted and nothing else. No network, no access to your other files, keys, screen or clipboard.</dd>
+    <dt>Approvals</dt><dd>When a command needs more than that, a card shows what will run. Run it once, allow it for the session, or refuse.</dd>
+  </dl>
 </section>
 
 <section>
-  <h2>The journal</h2>
-  <p>Every request, approval and result is written to a journal on your PC before anything runs.</p>
-  <div class="box">
-    <span class="label">What the journal guarantees</span>
-    <ul class="plain">
-      <li>An entry that was acknowledged survives the process being killed.</li>
-      <li>Entries are chained by hash. Change one byte and the first bad entry is named.</li>
-      <li>After a crash, unfinished work is closed. Nothing is replayed.</li>
-      <li>An approval is used at most once, and is void if the folder changed since.</li>
-    </ul>
-  </div>
-</section>
-
-<section>
-  <h2>The sandbox</h2>
-  <p>Every command the agent runs, and every MCP server, runs in an AppContainer with a desktop of its own.</p>
-  <div class="box">
-    <span class="label">What a sandboxed command can do</span>
-    <ul class="plain">
-      <li>Read and write the folder you granted, and nothing else.</li>
-      <li>No network.</li>
-      <li>No access to your other files, your keys or your browser's data.</li>
-      <li>No view of your screen, your clipboard or your keyboard.</li>
-      <li>Everything it started is gone within two seconds of being stopped.</li>
-    </ul>
-  </div>
-</section>
-
-<section>
-  <h2>Approvals</h2>
-  <p>When a command needs more than the sandbox gives, a card shows what will run. You can run it once, allow it for the session, or refuse. Three access levels set how much is asked: Locked down, Standard and Full access.</p>
-  <div class="box card" aria-hidden="true">
-    <div class="ask">
-      <div class="head">
-        <span class="what"><svg width="20" height="18" viewBox="0 0 20 18"><path d="M10 1 19.5 17H.5Z" fill="#e2a53b"/><rect x="9" y="6.5" width="2" height="6" fill="#1a1a1a"/><rect x="9" y="13.8" width="2" height="2" fill="#1a1a1a"/></svg>Run a command outside the sandbox</span>
-        <span class="choice">Don't run</span><span class="choice">Allow for this session</span><span class="choice go">Run once</span>
-      </div>
-      <div class="cmd">dotnet test --filter LoginTests</div>
-    </div>
-  </div>
-</section>
-
-<section>
-  <h2>Models</h2>
-  <p>A model server already running on your PC is detected: llama.cpp, Ollama, LM Studio or vLLM. AG1 Sharp can also run a model file itself, and shows whether it fits your graphics card.</p>
-  <p>Providers: Anthropic, OpenAI, Google, xAI, DeepSeek, Mistral, Moonshot and OpenRouter, each with your own key. Any other server that speaks OpenAI's API can be added by its address.</p>
-</section>
-
-<section>
-  <h2>Long runs</h2>
-  <p>A goal has checks that prove it is done. The agent works until they pass, the budget runs out or it stalls, for up to 40 hours of working time. A to-do list shows progress, older context is archived, and helper agents can take parts of the work.</p>
-  <div class="box">
-    <span class="label">A goal</span>
-    <div class="pane"><pre><span class="p">&gt; </span>ag1s run --workspace C:\code\my-app `
-    --goal "Make the failing parser tests pass" `
-    --criterion "dotnet test passes"</pre></div>
-  </div>
-</section>
-
-<section>
-  <h2>Preview and mockups</h2>
-  <p>A web page or small game the agent builds opens in a pane beside the chat. The agent reads the page and its console, and you can use it too. Mockups are drawn in the same pane, version by version, without writing into your folder.</p>
-</section>
-
-<section>
-  <h2>Privacy</h2>
-  <p>Nothing leaves your PC unless a tool you allowed asks for it, or the app talks to the model provider you chose. With a local model, prompts and code stay on the PC.</p>
-</section>
-
-<section>
-  <h2>Status</h2>
-  <p>Version 0.1.0 is the first public release.</p>
-  <div class="box">
-    <span class="label">Details</span>
-    <ul class="plain">
-      <li>Windows 11 only, x64.</li>
-      <li>A desktop app and a command line, <code>ag1s</code>.</li>
-      <li>Not code-signed yet.</li>
-      <li>Open source under the MIT licence.</li>
-    </ul>
-  </div>
-  <div class="grid">
-    <a href="https://github.com/Abzolute1/AG1-Sharp/blob/main/docs/user-guide.md"><strong>User guide</strong><span>Install, models, access levels, goals.</span></a>
-    <a href="https://github.com/Abzolute1/AG1-Sharp"><strong>Source</strong><span>Code and tests.</span></a>
-    <a href="https://github.com/Abzolute1/AG1-Sharp/issues"><strong>Issues</strong><span>Bugs and requests, on GitHub.</span></a>
-  </div>
+  <h2>In use</h2>
+  <dl class="rows">
+    <dt>Models</dt><dd>Finds llama.cpp, Ollama, LM Studio and vLLM on your PC, or runs a model file itself. Anthropic, OpenAI, Google, xAI, DeepSeek, Mistral, Moonshot and OpenRouter work with your own key, and so does any server that speaks OpenAI's API.</dd>
+    <dt>Long runs</dt><dd>Give it a goal and the checks that prove it. It works until they pass, for up to 40 hours, with a to-do list and helper agents.</dd>
+    <dt>Preview</dt><dd>Web pages and mockups open in a pane beside the chat. The agent reads the page, and you can use it too.</dd>
+    <dt>Privacy</dt><dd>Nothing leaves your PC unless a tool you allowed asks for it, or the app talks to the model provider you chose.</dd>
+  </dl>
 </section>
 </main>
 
 <footer>
-  <span>AG1 Sharp &middot; MIT licence</span>
-  <span><a href="https://github.com/Abzolute1/AG1-Sharp">github.com/Abzolute1/AG1-Sharp</a></span>
+  <span>Version 0.1.0 &middot; MIT licence</span>
+  <span><a href="https://github.com/Abzolute1/AG1-Sharp/blob/main/docs/user-guide.md">Guide</a> &nbsp;&middot;&nbsp; <a href="https://github.com/Abzolute1/AG1-Sharp">Source</a> &nbsp;&middot;&nbsp; <a href="https://github.com/Abzolute1/AG1-Sharp/issues">Issues</a></span>
 </footer>
 </div>
 
