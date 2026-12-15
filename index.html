@@ -54,6 +54,17 @@
   .tabs button { appearance: none; background: none; border: 0; border-right: 1px solid var(--line); border-bottom: 2px solid transparent; margin-bottom: -1px; padding: 14px 20px 12px; color: var(--mute); cursor: pointer; }
   .tabs button:hover { color: var(--fg); }
   .tabs button[aria-selected="true"] { color: var(--fg); border-bottom-color: var(--accent); background: #171717; }
+  .act { display: flex; align-items: center; gap: 20px; width: 100%; min-height: 104px; padding: 20px 22px; margin: 0; border: 0; background: none; color: inherit; font: inherit; text-align: left; text-decoration: none; cursor: pointer; transition: background .15s; }
+  .act:hover, .act:focus-visible { background: #181818; }
+  .act:focus-visible { outline-offset: -3px; }
+  .act .what { flex: 1; min-width: 0; display: grid; gap: 5px; }
+  .act code { font-size: 15px; line-height: 1.5; overflow-wrap: anywhere; }
+  .act code i { font-style: normal; color: var(--dim); margin-right: 10px; user-select: none; }
+  .act small { font-size: 14.5px; color: var(--mute); margin-top: 3px; }
+  .act .do { flex: none; min-width: 112px; padding: 13px 18px; border: 1px solid var(--line); border-radius: 6px; text-align: center; color: var(--fg); font: 12px/1 var(--mono); letter-spacing: 0.14em; text-transform: uppercase; transition: border-color .15s, background .15s, color .15s; }
+  .act:hover .do { border-color: var(--mute); }
+  .act .do.main, .act .do.done { background: var(--fg); border-color: var(--fg); color: #111; }
+  .act:hover .do.main { background: #fff; border-color: #fff; }
   .pane { padding: 20px 22px 22px; }
   .pane[hidden] { display: none; }
   pre, code { font-family: var(--mono); }
@@ -89,6 +100,7 @@
 
   @media (max-width: 640px) {
     body { font-size: 16px; } nav { gap: 16px; } nav a.wide { display: none; }
+    .act { flex-direction: column; align-items: stretch; gap: 16px; }
     .hero { padding-top: 56px; } h1 br { display: none; } section { padding-top: 72px; }
     dl.rows { grid-template-columns: 1fr; } dl.rows dt { border-bottom: 0; padding-bottom: 0; } dl.rows dd { padding-top: 6px; }
   }
@@ -114,31 +126,30 @@
 
 <div class="box" id="install">
   <div class="tabs" role="tablist" aria-label="How to install">
-    <button role="tab" id="tab-download" aria-controls="pane-download" aria-selected="true">Download</button>
-    <button role="tab" id="tab-source" aria-controls="pane-source" aria-selected="false" tabindex="-1">From source</button>
+    <button role="tab" id="tab-download" aria-controls="pane-download" aria-selected="true">Installer</button>
+    <button role="tab" id="tab-ps" aria-controls="pane-ps" aria-selected="false" tabindex="-1">PowerShell</button>
+    <button role="tab" id="tab-source" aria-controls="pane-source" aria-selected="false" tabindex="-1">Source</button>
   </div>
-  <div class="pane" id="pane-download" role="tabpanel" aria-labelledby="tab-download">
-    <ol class="steps">
-      <li>Download <code>AG1Sharp-Setup.exe</code> and run it.</li>
-      <li>Follow the setup window that opens.</li>
-      <li>Start AG1 Sharp from the Start menu, or type <code>ag1s</code> in a new terminal.</li>
-    </ol>
-    <div class="row">
-      <a class="btn main" href="https://github.com/Abzolute1/AG1-Sharp/releases/latest/download/AG1Sharp-Setup.exe">Download for Windows</a>
-      <span class="note" style="margin:0">Version 0.1.0 &middot; 110 MB &middot; x64 &middot; <a href="https://github.com/Abzolute1/AG1-Sharp/releases/latest" target="_blank" rel="noopener">or the zip</a></span>
-    </div>
+  <div id="pane-download" role="tabpanel" aria-labelledby="tab-download">
+    <a class="act" href="https://github.com/Abzolute1/AG1-Sharp/releases/latest/download/AG1Sharp-Setup.exe">
+      <span class="what"><code>AG1Sharp-Setup.exe</code><small>Run it and follow the setup window.</small></span>
+      <span class="do main">Download</span>
+    </a>
   </div>
-  <div class="pane" id="pane-source" role="tabpanel" aria-labelledby="tab-source" hidden>
-<pre id="source-cmd"><span class="p">&gt; </span>git clone https://github.com/Abzolute1/AG1-Sharp
-<span class="p">&gt; </span>cd AG1-Sharp
-<span class="p">&gt; </span>.\build\Install-Local.ps1</pre>
-    <div class="row">
-      <button class="copy" type="button" data-copy="git clone https://github.com/Abzolute1/AG1-Sharp&#10;cd AG1-Sharp&#10;.\build\Install-Local.ps1">Copy</button>
-      <span class="note" style="margin:0">Builds a release, installs it, then checks the result.</span>
-    </div>
+  <div id="pane-ps" role="tabpanel" aria-labelledby="tab-ps" hidden>
+    <button class="act" type="button" data-copy="irm https://znapfile.com/install.ps1 | iex">
+      <span class="what"><code><i>&gt;</i>irm https://znapfile.com/install.ps1 | iex</code><small>Downloads the same installer and starts it.</small></span>
+      <span class="do" aria-live="polite">Copy</span>
+    </button>
+  </div>
+  <div id="pane-source" role="tabpanel" aria-labelledby="tab-source" hidden>
+    <button class="act" type="button" data-copy="git clone https://github.com/Abzolute1/AG1-Sharp; cd AG1-Sharp; .\build\Install-Local.ps1">
+      <span class="what"><code><i>&gt;</i>git clone https://github.com/Abzolute1/AG1-Sharp</code><code><i>&gt;</i>cd AG1-Sharp</code><code><i>&gt;</i>.\build\Install-Local.ps1</code></span>
+      <span class="do" aria-live="polite">Copy</span>
+    </button>
   </div>
 </div>
-<p class="note">Windows 11 version 23H2 or later. No administrator rights needed. The programs are not code-signed yet, so Windows may warn the first time.</p>
+<p class="note">Version 0.1.0 &middot; 110 MB download, about 280 MB installed &middot; Windows 11 version 23H2 or later, x64 &middot; no administrator rights needed. The programs are not code-signed yet, so Windows may warn the first time. The <a href="https://github.com/Abzolute1/AG1-Sharp/releases/latest" target="_blank" rel="noopener">release page</a> also has a zip.</p>
 
 <div class="box film">
   <span class="label">AG1 Sharp &middot; three sessions</span>
@@ -215,7 +226,14 @@
     t.addEventListener('click', function () { choose(t); });
     t.addEventListener('keydown', function (e) { if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') { var next = tabs[(i + (e.key === 'ArrowRight' ? 1 : tabs.length - 1)) % tabs.length]; choose(next); next.focus(); } });
   });
-  document.querySelectorAll('.copy').forEach(function (b) { b.addEventListener('click', function () { navigator.clipboard.writeText(b.dataset.copy).then(function () { b.textContent = 'Copied'; setTimeout(function () { b.textContent = 'Copy'; }, 1400); }); }); });
+  function put(text) { // the clipboard interface where the page has it, the old way where it does not (plain http)
+    if (navigator.clipboard && window.isSecureContext) return navigator.clipboard.writeText(text);
+    return new Promise(function (ok, no) { var t = document.createElement('textarea'); t.value = text; t.setAttribute('readonly', ''); t.style.position = 'fixed'; t.style.opacity = '0'; document.body.appendChild(t); t.select(); var done = document.execCommand('copy'); t.remove(); done ? ok() : no(); });
+  }
+  document.querySelectorAll('[data-copy]').forEach(function (b) {
+    var label = b.querySelector('.do'), back;
+    b.addEventListener('click', function () { put(b.dataset.copy).then(function () { label.textContent = 'Copied'; label.classList.add('done'); clearTimeout(back); back = setTimeout(function () { label.textContent = 'Copy'; label.classList.remove('done'); }, 1600); }, function () { label.textContent = 'Select it'; }); });
+  });
   var film = document.querySelector('.film video'), paused = false;
   if (matchMedia('(prefers-reduced-motion: reduce)').matches) { film.controls = true; return; }
   film.addEventListener('click', function () { paused = !film.paused; if (paused) film.pause(); else film.play(); });
