@@ -32,6 +32,10 @@
   a { color: var(--fg); text-decoration-color: var(--dim); text-underline-offset: 3px; }
   a:hover { text-decoration-color: var(--accent); }
   :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 3px; }
+  ::selection { background: #3d3d3d; color: #fff; }
+  @keyframes arrive { from { opacity: 0; transform: translateY(3px); } to { opacity: 1; transform: none; } }
+  [role="tabpanel"] { animation: arrive .18s ease-out; }
+  @media (prefers-reduced-motion: reduce) { [role="tabpanel"] { animation: none; } html { scroll-behavior: auto; } }
   .wrap { max-width: 780px; margin: 0 auto; padding: 0 24px; }
 
   header.top { display: flex; align-items: center; justify-content: space-between; padding: 22px 0; }
@@ -82,6 +86,9 @@
   .note { font-size: 14.5px; color: var(--mute); margin: 14px 2px 0; }
 
   .film { margin-top: 56px; }
+  .film { position: relative; }
+  .film .state { position: absolute; left: 14px; bottom: 14px; padding: 9px 12px; border: 1px solid var(--line); border-radius: 6px; background: rgba(13,13,13,0.84); color: var(--fg); font: 12px/1 var(--mono); letter-spacing: 0.14em; text-transform: uppercase; pointer-events: none; }
+  .film .state[hidden] { display: none; }
   .film video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; background: #060606; cursor: pointer; }
 
   section { padding-top: 92px; }
@@ -149,11 +156,12 @@
     </button>
   </div>
 </div>
-<p class="note">Version 0.1.0 &middot; 110 MB download, about 280 MB installed &middot; Windows 11 version 23H2 or later, x64 &middot; no administrator rights needed. The programs are not code-signed yet, so Windows may warn the first time. The <a href="https://github.com/Abzolute1/AG1-Sharp/releases/latest" target="_blank" rel="noopener">release page</a> also has a zip.</p>
+<p class="note">Version 0.1.0 &middot; 110 MB download, about 280 MB installed &middot; Windows 11 version 23H2 or later, x64 &middot; no administrator rights needed.<br>The programs are not code-signed yet, so Windows may warn the first time. The <a href="https://github.com/Abzolute1/AG1-Sharp/releases/latest" target="_blank" rel="noopener">release page</a> also has a zip.</p>
 
 <div class="box film">
   <span class="label">AG1 Sharp &middot; three sessions</span>
   <video src="AG1-Sharp-in-use.mp4" poster="poster.png" muted loop playsinline preload="metadata" aria-label="An animation of AG1 Sharp fixing a test, drawing a mockup and finishing a long run"></video>
+  <span class="state" hidden>Paused &middot; click to play</span>
 </div>
 <p class="note">An animation of the app, drawn from its real interface. Click to pause.</p>
 
@@ -241,7 +249,8 @@
   });
   var film = document.querySelector('.film video'), paused = false;
   if (matchMedia('(prefers-reduced-motion: reduce)').matches) { film.controls = true; return; }
-  film.addEventListener('click', function () { paused = !film.paused; if (paused) film.pause(); else film.play(); });
+  var state = document.querySelector('.film .state');
+  film.addEventListener('click', function () { paused = !film.paused; if (paused) film.pause(); else film.play(); state.hidden = !paused; });
   new IntersectionObserver(function (seen) { if (seen[0].isIntersecting) { if (!paused) film.play().catch(function () {}); } else film.pause(); }, { threshold: 0.35 }).observe(film);
 })();
 </script>
