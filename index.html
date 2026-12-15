@@ -120,7 +120,7 @@
 
 <main id="top">
 <div class="hero">
-  <h1>A sandboxed coding agent<br>for Windows</h1>
+  <h1>A sandboxed coding agent <br>for Windows</h1>
   <p class="lead">AG1 Sharp works in your folder with a local model or a provider's. Each action the model asks for is recorded, checked against your rules, and run in a Windows sandbox.</p>
 </div>
 
@@ -226,13 +226,18 @@
     t.addEventListener('click', function () { choose(t); });
     t.addEventListener('keydown', function (e) { if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') { var next = tabs[(i + (e.key === 'ArrowRight' ? 1 : tabs.length - 1)) % tabs.length]; choose(next); next.focus(); } });
   });
-  function put(text) { // the clipboard interface where the page has it, the old way where it does not (plain http)
-    if (navigator.clipboard && window.isSecureContext) return navigator.clipboard.writeText(text);
-    return new Promise(function (ok, no) { var t = document.createElement('textarea'); t.value = text; t.setAttribute('readonly', ''); t.style.position = 'fixed'; t.style.opacity = '0'; document.body.appendChild(t); t.select(); var done = document.execCommand('copy'); t.remove(); done ? ok() : no(); });
+  function old(text) { var t = document.createElement('textarea'); t.value = text; t.setAttribute('readonly', ''); t.style.position = 'fixed'; t.style.opacity = '0'; document.body.appendChild(t); t.select(); var done = false; try { done = document.execCommand('copy'); } catch (e) {} t.remove(); return done ? Promise.resolve() : Promise.reject(); }
+  function put(text) { // the clipboard interface first; the older way where the page may not use it
+    if (navigator.clipboard && window.isSecureContext) return navigator.clipboard.writeText(text).catch(function () { return old(text); });
+    return old(text);
   }
   document.querySelectorAll('[data-copy]').forEach(function (b) {
     var label = b.querySelector('.do'), back;
-    b.addEventListener('click', function () { put(b.dataset.copy).then(function () { label.textContent = 'Copied'; label.classList.add('done'); clearTimeout(back); back = setTimeout(function () { label.textContent = 'Copy'; label.classList.remove('done'); }, 1600); }, function () { label.textContent = 'Select it'; }); });
+    function say(word, done) { label.textContent = word; label.classList.toggle('done', done); clearTimeout(back); back = setTimeout(function () { label.textContent = 'Copy'; label.classList.remove('done'); }, done ? 1600 : 4000); }
+    b.addEventListener('click', function () {
+      put(b.dataset.copy).then(function () { say('Copied', true); }, function () { // neither way is allowed here: select the text so Ctrl+C takes it
+        var r = document.createRange(); r.selectNodeContents(b.querySelector('.what')); var sel = getSelection(); sel.removeAllRanges(); sel.addRange(r); say('Press Ctrl+C', false); });
+    });
   });
   var film = document.querySelector('.film video'), paused = false;
   if (matchMedia('(prefers-reduced-motion: reduce)').matches) { film.controls = true; return; }
