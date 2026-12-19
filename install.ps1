@@ -1,10 +1,21 @@
-# AG1 Sharp: downloads the installer from the latest GitHub release and starts it.
-# Usage, in PowerShell:  irm https://znapfile.com/install.ps1 | iex
-$ErrorActionPreference = 'Stop'
-$url  = 'https://github.com/Abzolute1/AG1-Sharp/releases/latest/download/AG1Sharp-Setup.exe'
-$file = Join-Path $env:TEMP 'AG1Sharp-Setup.exe'
-Write-Host 'Downloading AG1 Sharp setup (about 110 MB)...'
-curl.exe --location --fail --progress-bar --output $file $url
-if ($LASTEXITCODE -ne 0) { throw 'The download failed. Nothing was installed.' }
-Write-Host 'Starting setup. It installs nothing until you choose to.'
-Start-Process -FilePath $file
+# Download AG1 Sharp 0.1.0. Review and open the verified file yourself.
+& {
+    $ErrorActionPreference = 'Stop'
+    $url = 'https://github.com/Abzolute1/AG1-Sharp/releases/download/v0.1.0/AG1Sharp-Setup.exe'
+    $expected = 'cad22e02b84f193050a17a44dbf958d5d804b771c1244d8f96ea46ab2eb42a42'
+    $folder = Join-Path ([IO.Path]::GetTempPath()) ('AG1Sharp-' + [guid]::NewGuid().ToString('N'))
+    $null = New-Item -ItemType Directory -Path $folder
+    $download = Join-Path $folder 'installer.partial'
+    $verified = Join-Path $folder 'AG1Sharp-Setup.exe'
+    try {
+        Invoke-WebRequest -UseBasicParsing -Uri $url -OutFile $download
+        if ((Get-FileHash -LiteralPath $download -Algorithm SHA256).Hash -ne $expected) {
+            throw 'The installer failed its SHA-256 check. Download stopped.'
+        }
+        [IO.File]::Move($download, $verified)
+        Write-Output "SHA-256 matched. Open this unsigned installer to continue."
+        Write-Output $verified
+    } finally {
+        if ([IO.File]::Exists($download)) { [IO.File]::Delete($download) }
+    }
+}
