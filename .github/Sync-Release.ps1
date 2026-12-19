@@ -22,7 +22,17 @@ $zipName = "AG1Sharp-$Version-win-x64.zip"
 $setup = 'AG1Sharp-Setup.exe'
 $checksums = @(Get-Content -LiteralPath (Join-Path $Distribution 'SHA256SUMS.txt'))
 $expected = @($setup, $zipName)
-if ($Version -ne '0.1.0') { $expected += 'bom.json' }
+if ($Version -eq '0.1.0') {
+    # The first public release lists only the ZIP in SHA256SUMS.txt. The installer digest was
+    # verified separately against GitHub's release asset metadata and a fresh download.
+    $firstZip = 'e4629d4fabe50562546e8808ec86b85026bc672291e93b3984d6562c1038e667'
+    $firstSetup = 'cad22e02b84f193050a17a44dbf958d5d804b771c1244d8f96ea46ab2eb42a42'
+    if ($checksums -cnotcontains "$firstZip  $zipName") { throw 'Unexpected original ZIP checksum.' }
+    if ($checksums.Count -eq 1) { $checksums += "$firstSetup  $setup" }
+    if ($checksums -cnotcontains "$firstSetup  $setup") { throw 'Unexpected original installer checksum.' }
+} else {
+    $expected += 'bom.json'
+}
 if ($checksums.Count -ne $expected.Count) { throw 'Unexpected number of release checksums.' }
 foreach ($name in $expected) {
     $file = Get-Item -LiteralPath (Join-Path $Distribution $name)
