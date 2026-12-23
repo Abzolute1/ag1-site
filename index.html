@@ -17,8 +17,8 @@
 <meta property="og:image" content="https://znapfile.com/poster.png">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="site.css">
-<script src="site.js" defer></script>
+<link rel="stylesheet" href="site.css?v=0.1.3">
+<script src="site.js?v=0.1.3" defer></script>
 </head>
 <body id="top">
 <a class="skip" href="#install">Skip to download</a>
@@ -27,7 +27,7 @@
 <header class="top">
   <a class="brand" href="#top" aria-label="AG1 Sharp home"><canvas id="tess" width="68" height="68" aria-hidden="true"></canvas>AG1 Sharp</a>
   <nav aria-label="Main">
-    <a class="wide" href="https://github.com/Abzolute1/AG1-Sharp/blob/v0.1.0/docs/user-guide.md" target="_blank" rel="noopener">Guide</a>
+    <a class="wide" href="https://github.com/Abzolute1/AG1-Sharp/blob/v0.1.3/docs/user-guide.md" target="_blank" rel="noopener">Guide</a>
     <a href="https://github.com/Abzolute1/AG1-Sharp" target="_blank" rel="noopener">GitHub</a>
     <a href="#install">Install</a>
   </nav>
@@ -46,23 +46,23 @@
     <button type="button" role="tab" id="tab-source" aria-controls="pane-source" aria-selected="false" tabindex="-1">Source</button>
   </div>
   <div id="pane-download" role="tabpanel" aria-labelledby="tab-download">
-    <a class="act" href="https://github.com/Abzolute1/AG1-Sharp/releases/download/v0.1.0/AG1Sharp-Setup.exe">
-      <span class="what"><strong>AG1 Sharp for Windows</strong><small>AG1Sharp-Setup.exe &middot; 110 MB &middot; x64</small></span>
+    <a class="act" href="https://github.com/Abzolute1/AG1-Sharp/releases/download/v0.1.3/AG1Sharp-Setup.exe">
+      <span class="what"><strong>AG1 Sharp 0.1.3 for Windows 11</strong><small>AG1Sharp-Setup.exe &middot; 111 MB &middot; x64</small></span>
       <span class="do main">Download<span class="sr"> installer</span></span>
     </a>
   </div>
   <div id="pane-ps" role="tabpanel" aria-labelledby="tab-ps" hidden>
     <button class="act" type="button" data-copy-target="commands">
-      <span class="what"><strong>Download and verify 0.1.0</strong><small>Review these commands before pasting into PowerShell. You open the installer yourself.</small></span>
+      <span class="what"><strong>Download and verify 0.1.3</strong><small>Review these commands before pasting into PowerShell. You open the installer yourself.</small></span>
       <span class="do" aria-live="polite">Copy</span>
     </button>
     <details class="review">
       <summary>Review the PowerShell commands</summary>
-      <pre><code id="commands"># Download AG1 Sharp 0.1.0. Review and open the verified file yourself.
+      <pre><code id="commands"># Download AG1 Sharp 0.1.3. Review and open the verified file yourself.
 &amp; {
     $ErrorActionPreference = 'Stop'
-    $url = 'https://github.com/Abzolute1/AG1-Sharp/releases/download/v0.1.0/AG1Sharp-Setup.exe'
-    $expected = 'cad22e02b84f193050a17a44dbf958d5d804b771c1244d8f96ea46ab2eb42a42'
+    $url = 'https://github.com/Abzolute1/AG1-Sharp/releases/download/v0.1.3/AG1Sharp-Setup.exe'
+    $expected = '797cf689184bc0b7eb8005da7605ce17d4c00b1076aefb46cf698da3f60969f5'
     $folder = Join-Path ([IO.Path]::GetTempPath()) ('AG1Sharp-' + [guid]::NewGuid().ToString('N'))
     $null = New-Item -ItemType Directory -Path $folder
     $download = Join-Path $folder 'installer.partial'
@@ -83,17 +83,22 @@
   </div>
   <div id="pane-source" role="tabpanel" aria-labelledby="tab-source" hidden>
     <button class="act" type="button" data-copy-target="clone">
-      <span class="what"><strong>Get the source for v0.1.0</strong><code id="clone">git clone --branch v0.1.0 --single-branch --depth 1 https://github.com/Abzolute1/AG1-Sharp.git</code></span>
+      <span class="what"><strong>Get the source for v0.1.3</strong><code id="clone">git clone --branch v0.1.3 --single-branch --depth 1 https://github.com/Abzolute1/AG1-Sharp.git</code></span>
       <span class="do" aria-live="polite">Copy</span>
     </button>
-    <p class="source-tip">Requires Git, the .NET SDK specified in <a href="https://github.com/Abzolute1/AG1-Sharp/blob/v0.1.0/global.json">global.json</a> and Visual Studio C++ build tools. <a href="https://github.com/Abzolute1/AG1-Sharp/blob/v0.1.0/README.md#install">Build and install from source</a>.</p>
+    <p class="source-tip">Requires Git, the .NET SDK specified in <a href="https://github.com/Abzolute1/AG1-Sharp/blob/v0.1.3/global.json">global.json</a> and Visual Studio C++ build tools. <a href="https://github.com/Abzolute1/AG1-Sharp/blob/v0.1.3/README.md#install">Build and install from source</a>.</p>
   </div>
 </div>
-<p class="note"><a href="https://github.com/Abzolute1/AG1-Sharp/releases/tag/v0.1.0">Version 0.1.0</a> &middot; Windows 11 23H2 or later &middot; About 290&nbsp;MB installed &middot; No admin rights needed.</p>
+<p class="note"><a href="https://github.com/Abzolute1/AG1-Sharp/releases/tag/v0.1.3">Version 0.1.3</a> &middot; Windows 11 23H2 or later &middot; About 300&nbsp;MB installed &middot; No admin rights needed.</p>
+<details class="security" id="update">
+  <summary>Updating an existing installation</summary>
+  <p>Finish running tasks, save any drafts and close AG1 Sharp. Run the installer and choose <strong>Update</strong> to keep your chats and settings.</p>
+  <p>AG1 backs up your session journal before upgrading it. You’ll need the backup to return to an older version. It only includes work saved before the update. <a href="https://github.com/Abzolute1/AG1-Sharp/releases/tag/v0.1.3">Read the release notes</a>.</p>
+</details>
 <details class="security" id="verify">
   <summary>Check the installer before opening it</summary>
-  <p>Use the SHA-256 below for the installer. For the ZIP, see the <a href="https://github.com/Abzolute1/AG1-Sharp/releases/download/v0.1.0/SHA256SUMS.txt">release checksums</a>.</p>
-  <div class="checksum"><code id="digest" data-bytes="110488064">cad22e02b84f193050a17a44dbf958d5d804b771c1244d8f96ea46ab2eb42a42</code>
+  <p>Use the SHA-256 below for the installer. For the ZIP, see the <a href="https://github.com/Abzolute1/AG1-Sharp/releases/download/v0.1.3/SHA256SUMS.txt">release checksums</a>.</p>
+  <div class="checksum"><code id="digest" data-bytes="111391744">797cf689184bc0b7eb8005da7605ce17d4c00b1076aefb46cf698da3f60969f5</code>
     <button type="button" data-copy-target="digest" hidden><span class="do" aria-live="polite">Copy SHA-256</span></button>
   </div>
   <div id="file-check" hidden>
@@ -103,8 +108,13 @@
   </div>
   <p>In PowerShell you can also run <code>Get-FileHash .\AG1Sharp-Setup.exe -Algorithm SHA256</code> from the download folder.</p>
 </details>
+<details class="security" id="first-chat">
+  <summary>Starting your first chat</summary>
+  <p>Open AG1 Sharp and choose a model. For a model on your PC, open <strong>Settings → Local models</strong> to add a GGUF file or download one. For a hosted model, go to <strong>Settings → Models → Add provider</strong>.</p>
+  <p>Select the model below the message box. Start with <strong>Standard</strong> access. You can send a message before choosing a project folder.</p>
+</details>
 <p class="note">This installer is unsigned. Windows may show a warning.</p>
-<noscript><p class="note">You can also <a href="https://github.com/Abzolute1/AG1-Sharp/tree/v0.1.0">browse the source</a> or <a href="install.ps1">review the download script</a>.</p></noscript>
+<noscript><p class="note">You can also <a href="https://github.com/Abzolute1/AG1-Sharp/tree/v0.1.3">browse the source</a> or <a href="install.ps1?v=0.1.3">review the download script</a>.</p></noscript>
 
 <div class="box film">
   <span class="label">AG1 Sharp &middot; three sessions</span>
@@ -127,9 +137,11 @@
   <dl class="rows">
     <dt>Models</dt><dd>Run a GGUF file or connect to llama.cpp, Ollama, LM Studio or vLLM. Use your own key for Anthropic, OpenAI, Google, xAI, DeepSeek, Mistral, Moonshot or OpenRouter. You can also configure an OpenAI-compatible endpoint.</dd>
     <dt>Connections</dt><dd>Connect GitHub, choose which repositories to share and review permissions. Add MCP servers for tools you want available in a chat.</dd>
-    <dt>Long runs</dt><dd>Give it a goal and the checks that prove it. Follow the plan and review the results. A run can pause for approval, stop at a limit or need your help.</dd>
+    <dt>Steering</dt><dd>Press Enter to give a running task new instructions after its current step. Press Ctrl+Enter to queue a separate turn.</dd>
+    <dt>Goals</dt><dd>Choose which checks must pass. Open the goal above the message box to review test results, pause work or resume a stalled run.</dd>
     <dt>Context</dt><dd>As a chat grows, AG1 Sharp shortens large tool results and archives older rounds. It can also summarize older work. The session journal keeps the original record.</dd>
-    <dt>Preview</dt><dd>Web pages and mockups open in a pane beside the chat. The agent reads the page, and you can use it too.</dd>
+    <dt>Review</dt><dd>Inspect changed files, web pages and mockups beside your conversation. If a file changes while the model is preparing an edit, AG1 asks it to read the file again.</dd>
+    <dt>Images</dt><dd>Choose an image model or ask a supported chat model to make a picture. Paste a photo and describe what to change. Your provider can receive the entire photo. OpenAI Images requires an API key and may incur separate charges. <a href="https://github.com/Abzolute1/AG1-Sharp/blob/v0.1.3/docs/user-guide.md#create-and-edit-images">Set up images in chat</a>.</dd>
     <dt>Privacy</dt><dd>A hosted model receives the prompts and context it needs, which can include code. GitHub, MCP servers, web tools and downloads can also use the network. Review your permissions before working with sensitive files.</dd>
   </dl>
 </section>
@@ -137,8 +149,8 @@
 
 <footer>
   <p class="open">Found a bug or have an idea? <a href="https://github.com/Abzolute1/AG1-Sharp/issues" target="_blank" rel="noopener">Open an issue on GitHub</a>.</p>
-  <span>Version 0.1.0 &middot; MIT licence</span>
-  <span><a href="https://github.com/Abzolute1/AG1-Sharp/blob/v0.1.0/docs/user-guide.md" target="_blank" rel="noopener">Guide</a> &nbsp;&middot;&nbsp; <a href="https://github.com/Abzolute1/AG1-Sharp" target="_blank" rel="noopener">Source</a> &nbsp;&middot;&nbsp; <a href="https://github.com/Abzolute1/AG1-Sharp/issues" target="_blank" rel="noopener">Issues</a> &nbsp;&middot;&nbsp; <a href="https://github.com/Abzolute1/AG1-Sharp#code-signing-policy" target="_blank" rel="noopener">Code signing policy</a></span>
+  <span>Version 0.1.3 &middot; MIT licence</span>
+  <span><a href="https://github.com/Abzolute1/AG1-Sharp/blob/v0.1.3/docs/user-guide.md" target="_blank" rel="noopener">Guide</a> &nbsp;&middot;&nbsp; <a href="https://github.com/Abzolute1/AG1-Sharp" target="_blank" rel="noopener">Source</a> &nbsp;&middot;&nbsp; <a href="https://github.com/Abzolute1/AG1-Sharp/issues" target="_blank" rel="noopener">Issues</a> &nbsp;&middot;&nbsp; <a href="https://github.com/Abzolute1/AG1-Sharp#code-signing-policy" target="_blank" rel="noopener">Code signing policy</a></span>
 </footer>
 </div>
 

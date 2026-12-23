@@ -1,8 +1,8 @@
-# Download AG1 Sharp 0.1.0. Review and open the verified file yourself.
+# Download AG1 Sharp 0.1.3. Review and open the verified file yourself.
 & {
     $ErrorActionPreference = 'Stop'
-    $url = 'https://github.com/Abzolute1/AG1-Sharp/releases/download/v0.1.0/AG1Sharp-Setup.exe'
-    $expected = 'cad22e02b84f193050a17a44dbf958d5d804b771c1244d8f96ea46ab2eb42a42'
+    $url = 'https://github.com/Abzolute1/AG1-Sharp/releases/download/v0.1.3/AG1Sharp-Setup.exe'
+    $expected = '797cf689184bc0b7eb8005da7605ce17d4c00b1076aefb46cf698da3f60969f5'
     $folder = Join-Path ([IO.Path]::GetTempPath()) ('AG1Sharp-' + [guid]::NewGuid().ToString('N'))
     $null = New-Item -ItemType Directory -Path $folder
     $download = Join-Path $folder 'installer.partial'

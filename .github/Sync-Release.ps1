@@ -3,7 +3,7 @@
 .SYNOPSIS
 Check the site against a downloaded GitHub release. Add -Update to change all pins together.
 .EXAMPLE
-./.github/Sync-Release.ps1 -Version 0.1.1 -Distribution ./release-files -Update
+./.github/Sync-Release.ps1 -Version 0.1.3 -Distribution ./release-files -Update
 #>
 [CmdletBinding()]
 param(
@@ -92,6 +92,8 @@ foreach ($text in @(
     "href=""$repo/blob/v$Version/docs/user-guide.md""",
     "href=""$repo/blob/v$Version/global.json""",
     "href=""$repo/tree/v$Version""",
+    "<strong>AG1 Sharp $Version for Windows 11</strong>",
+    "site.css?v=$Version", "site.js?v=$Version", "install.ps1?v=$Version",
     "Download and verify $Version", "Get the source for v$Version",
     "Version $Version &middot; MIT licence",
     "href=""$repo/blob/v$Version/README.md#install""",
